@@ -1,0 +1,304 @@
+// DADOS
+const servicos = [
+    { id: 'encanador', nome: '🚰 Encanador', img: 'https://media.istockphoto.com/id/2230348582/pt/foto/diy-plumbing-repair.webp?a=1&b=1&s=612x612&w=0&k=20&c=wwm2Y2kNeVMD1rdS3tnMyr3flqx64Ugo_iyhrxZbGSM=', desc: 'Reparo e manutenção de encanamento' },
+    { id: 'eletricista', nome: '⚡ Eletricista', img: 'https://media.istockphoto.com/id/1139582506/pt/foto/the-hands-of-an-electrician-installing-a-power-switch.jpg?s=612x612&w=0&k=20&c=yC8I_7_hyqGt96RaUBrOHIMHzvnoSpJ-av5oUYv2XgM=', desc: 'Serviços elétricos e instalações' },
+    { id: 'pintor', nome: '🎨 Pintor', img: 'https://img.freepik.com/fotos-gratis/angulo-alto-de-latas-de-tinta-colorida_23-2148591313.jpg?semt=ais_hybrid&w=740&q=80', desc: 'Pintura e acabamento' },
+    { id: 'confeiteiro', nome: '🍰 Confeiteiro', img: 'https://media.istockphoto.com/id/921788748/pt/foto/portrait-of-confectioner-decorating-cake-in-restaurant-kitchen.jpg?s=612x612&w=0&k=20&c=LFf2y9K2G5qa7nq1yyLyHTICINl8Uy74r4Zm_ezUuE4=', desc: 'Bolos e doces personalizados' },
+    { id: 'fotografo', nome: '📸 Fotógrafo', img: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=300&fit=crop', desc: 'Fotografia profissional' },
+    { id: 'designer', nome: '💻 Designer', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop', desc: 'Design e criação visual' },
+    { id: 'mecanico', nome: '🔧 Mecânico', img: 'https://media.istockphoto.com/id/1554627149/pt/foto/auto-mechanic-are-repair-and-maintenance-auto-engine-is-problems-at-car-repair-shop.jpg?s=612x612&w=0&k=20&c=KlbqoSwKskYt_jl-iXC2mnzlWRKaXeOxL_8ll-xaidQ=', desc: 'Manutenção e reparo de veículos' }
+];
+
+const planos = [
+    { nome: 'Básico', preco: 0, icon: '📱', features: ['Perfil básico', 'Avaliações', 'WhatsApp', 'Acesso marketplace'], destaque: false },
+    { nome: 'Premium', preco: 49.90, icon: '⭐', features: ['Selo Verificado', 'Destaque em buscas', '10 fotos', 'Agendamento', 'Leads qualificados'], destaque: true },
+    { nome: 'Elite', preco: 99.90, icon: '👑', features: ['Tudo Premium +', 'Anúncio destaque', 'Vídeos', 'Chat 24/7', 'API integração'], destaque: false }
+];
+
+let profissionais = [
+    { id: 1, nome: 'João Silva', category: 'encanador', desc: '15 anos de experiência', whatsapp: '(62)987654321', cidade: 'Goiania', foto: 'https://img.freepik.com/fotos-premium/tubo-de-fixacao-de-encanador-com-chave-inglesa_13339-255384.jpg?semt=ais_hybrid', exp: 15, valor: 85, premium: true, verificado: true, avaliacoes: [{ autor: 'Cliente A', nota: 5, texto: 'Excelente!' }] },
+    { id: 2, nome: 'Maria Santos', category: 'eletricista', desc: 'Especialista em residências', whatsapp: '(62)998765432', cidade: 'Goiania', foto: 'https://media.gettyimages.com/id/1289466518/pt/foto/female-electrician-installing-aircon.jpg?s=612x612&w=0&k=20&c=EccLjvC6N4jCbY_L1LX4UDcHRC042wnAbaB92IFQgvc=', exp: 8, valor: 75, premium: false, verificado: true, avaliacoes: [{ autor: 'Cliente B', nota: 5, texto: 'Muito bom!' }] },
+    { id: 3, nome: 'Pedro Costa', category: 'pintor', desc: 'Pintura e acabamento', whatsapp: '(62)987654333', cidade: 'Goiania', foto: 'https://st4.depositphotos.com/5228995/38950/i/450/depositphotos_389508344-stock-photo-positive-painter-standing-near-sample.jpg', exp: 12, valor: 65, premium: false, verificado: false, avaliacoes: [{autor: 'Cliente B', nota: 4, texto: 'Bom!'}] },
+    { id: 4, nome: 'Ana Oliveira', category: 'confeiteiro', desc: 'Bolos personalizados', whatsapp: '(62)999999999', cidade: 'São Paulo', foto: 'https://img.freepik.com/fotos-gratis/um-confeiteiro-de-uniforme-decora-o-bolo_1157-33245.jpg?semt=ais_hybrid&w=740&q=80', exp: 10, valor: 95, premium: true, verificado: true, avaliacoes: [{ autor: 'Cliente D', nota: 5, texto: 'Delicioso!' }] },
+    { id: 5, nome: 'Lucas Ferreira', category: 'fotografo', desc: 'Fotografia profissional', whatsapp: '(62)988888888', cidade: 'Goiania', foto: 'https://media.gettyimages.com/id/499022574/pt/foto/jovem-usando-dslr-c%C3%A2mara.jpg?s=612x612&w=0&k=20&c=N2gZ6h3eNoDTB5wDYIkZJQEvgLIIJ9FaM5uaMFegPqE=', exp: 7, valor: 120, premium: false, verificado: true, avaliacoes: [{ autor: 'Cliente E', nota: 5, texto: 'Perfeito!' }] },
+    { id: 6, nome: 'Julia Martins', category: 'designer', desc: 'Design gráfico', whatsapp: '(62)977777777', cidade: 'Goiania', foto: 'https://media.gettyimages.com/id/1290675196/pt/foto/top-view-of-businesswoman-working-at-desk-at-night-using-computer.jpg?s=612x612&w=0&k=20&c=I2qDoQUZzGos4EYaQA32qi8cZxUG-va4REJHai94uHE=', exp: 9, valor: 110, premium: true, verificado: true, avaliacoes: [{ autor: 'Cliente G', nota: 4, texto: 'Muito criativo!' }] },
+    { id: 7, nome: 'Carlos Mendes', category: 'mecanico', desc: 'Manutenção de carros', whatsapp: '(62)966666666', cidade: 'Goiania', foto: 'https://media.gettyimages.com/id/1255692428/pt/foto/car-mechanic-using-digital-tablet-in-repair-garage.jpg?s=612x612&w=0&k=20&c=5ZQpHs2zmI2JqAoy-_YvmSzDFh2W36Qfe3zacJLWHYg=', exp: 20, valor: 90, premium: false, verificado: true, avaliacoes: [{ autor: 'Cliente H', nota: 5, texto: 'Rápido e eficiente!' }] }
+];
+
+let fotoSelecionada = null;
+let ratingAtual = 0;
+let profissionalAtual = null;
+
+// INICIALIZAÇÃO
+document.addEventListener('DOMContentLoaded', () => {
+    setupNavigation();
+    setupForms();
+    carregarServiços();
+});
+
+// NAVEGAÇÃO
+function setupNavigation() {
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = item.dataset.page;
+            navigateTo(page);
+        });
+    });
+}
+
+function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.style.display = 'none';
+    });
+    document.getElementById(pageId).style.display = 'block';
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+
+    if (pageId === 'servicos') carregarServiços();
+    if (pageId === 'profissionais') carregarProfissionais();
+    if (pageId === 'avaliacoes') carregarAvaliacoes();
+    if (pageId === 'planos') carregarPlanos();
+}
+
+// SERVIÇOS
+function carregarServiços() {
+    const grid = document.getElementById('gridServices');
+    grid.innerHTML = servicos.map(s => `
+        <div class="service-card" onclick="navigateTo('profissionais'); setTimeout(() => filterByService('${s.id}'), 100)">
+            <img src="${s.img}" alt="${s.nome}">
+            <h3>${s.nome}</h3>
+            <p class="service-count">${profissionais.filter(p => p.category === s.id).length} profissionais</p>
+        </div>
+    `).join('');
+}
+
+// PROFISSIONAIS
+function carregarProfissionais() {
+    const grid = document.getElementById('gridProfissionais');
+    const search = document.getElementById('searchProfissional')?.value.toLowerCase() || '';
+    const filtro = document.querySelector('.filter-tag.active')?.textContent.trim() || 'Todos';
+
+    let dados = profissionais;
+
+    if (search) {
+        dados = dados.filter(p => p.nome.toLowerCase().includes(search) || p.category.toLowerCase().includes(search));
+    }
+
+    if (filtro.includes('Premium')) {
+        dados = dados.filter(p => p.premium);
+    } else if (filtro.includes('Verificado')) {
+        dados = dados.filter(p => p.verificado);
+    }
+
+    grid.innerHTML = dados.length === 0 ? '<p style="grid-column: 1/-1; text-align: center;">Nenhum profissional encontrado</p>' :
+        dados.map(p => `
+            <div class="professional-card">
+                <img src="${p.foto}" alt="${p.nome}">
+                <div class="professional-info">
+                    <div class="professional-badges">
+                        ${p.premium ? '<span class="badge premium">💎 Premium</span>' : ''}
+                        ${p.verificado ? '<span class="badge verificado">✅ Verificado</span>' : ''}
+                    </div>
+                    <div class="professional-name">${p.nome}</div>
+                    <div class="professional-category">${p.category}</div>
+                    <div class="professional-rating">${p.avaliacoes.length > 0 ? '⭐ ' + (p.avaliacoes.reduce((a, b) => a + b.nota, 0) / p.avaliacoes.length).toFixed(1) : 'Sem avaliações'}</div>
+                    <div class="professional-price">R$ ${p.valor.toFixed(2)}/h</div>
+                    <div class="professional-actions">
+                        <button class="btn btn-primary" onclick="abrirAvaliar(${p.id}, '${p.nome}')">⭐ Avaliar</button>
+                        <button class="btn btn-outline" onclick="abrirWhatsApp('${p.whatsapp}')">💬 Chat</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+}
+
+function filterByService(serviceId) {
+    const filtrados = profissionais.filter(p => p.category === serviceId);
+    const grid = document.getElementById('gridProfissionais');
+    grid.innerHTML = filtrados.map(p => `
+        <div class="professional-card">
+            <img src="${p.foto}" alt="${p.nome}">
+            <div class="professional-info">
+                <div class="professional-badges">
+                    ${p.premium ? '<span class="badge premium">💎 Premium</span>' : ''}
+                    ${p.verificado ? '<span class="badge verificado">✅ Verificado</span>' : ''}
+                </div>
+                <div class="professional-name">${p.nome}</div>
+                <div class="professional-category">${p.category}</div>
+                <div class="professional-rating">${p.avaliacoes.length > 0 ? '⭐ ' + (p.avaliacoes.reduce((a, b) => a + b.nota, 0) / p.avaliacoes.length).toFixed(1) : 'Sem avaliações'}</div>
+                <div class="professional-price">R$ ${p.valor.toFixed(2)}/h</div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="abrirAvaliar(${p.id}, '${p.nome}')">⭐ Avaliar</button>
+                    <button class="btn btn-outline" onclick="abrirWhatsApp('${p.whatsapp}')">💬 Chat</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterProfissionais(tipo) {
+    document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    carregarProfissionais();
+}
+
+// AVALIAÇÕES
+function carregarAvaliacoes() {
+    const grid = document.getElementById('gridReviews');
+    let avaliacoes = [];
+
+    profissionais.forEach(p => {
+        p.avaliacoes.forEach(av => {
+            avaliacoes.push({ ...av, profissional: p.nome });
+        });
+    });
+
+    grid.innerHTML = avaliacoes.length === 0 ? '<p style="grid-column: 1/-1; text-align: center;">Nenhuma avaliação ainda</p>' :
+        avaliacoes.map(av => `
+            <div class="review-card">
+                <div class="review-header">
+                    <div>
+                        <div class="review-author">${av.profissional}</div>
+                        <small>por ${av.autor}</small>
+                    </div>
+                    <div class="review-rating">${'⭐'.repeat(av.nota)}</div>
+                </div>
+                <div class="review-text">"${av.texto}"</div>
+            </div>
+        `).join('');
+}
+
+// PLANOS
+function carregarPlanos() {
+    const grid = document.getElementById('gridPlanos');
+    grid.innerHTML = planos.map(p => `
+        <div class="plano-card ${p.destaque ? 'destaque' : ''}">
+            ${p.destaque ? '<div class="plano-badge">🔥 POPULAR</div>' : ''}
+            <div class="plano-icon">${p.icon}</div>
+            <div class="plano-name">${p.nome}</div>
+            <div class="plano-price">${p.preco === 0 ? 'Grátis' : 'R$ ' + p.preco.toFixed(2) + '/mês'}</div>
+            <ul class="plano-features">
+                ${p.features.map(f => `<li class="plano-feature">${f}</li>`).join('')}
+            </ul>
+            <button class="btn btn-primary btn-lg" onclick="alert('Plano ${p.nome} selecionado!')">Escolher Plano</button>
+        </div>
+    `).join('');
+}
+
+// FORMS
+function setupForms() {
+    // Upload de foto
+    document.getElementById('uploadArea').addEventListener('click', () => {
+        document.getElementById('inputFoto').click();
+    });
+
+    document.getElementById('inputFoto').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                fotoSelecionada = event.target.result;
+                document.getElementById('previewImg').src = fotoSelecionada;
+                document.getElementById('previewFoto').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Formulário cadastro
+    document.getElementById('formCadastro').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nome = document.getElementById('inputNome').value;
+        const profissao = document.getElementById('inputProfissao').value;
+        const whatsapp = document.getElementById('inputWhatsapp').value;
+        const cidade = document.getElementById('inputCidade').value;
+        const experiencia = parseInt(document.getElementById('inputExperiencia').value);
+        const valor = parseFloat(document.getElementById('inputValor').value);
+
+        let erros = false;
+
+        if (nome.length < 3) { document.getElementById('errorNome').textContent = 'Mínimo 3 caracteres'; erros = true; }
+        if (!profissao) { document.getElementById('errorProfissao').textContent = 'Selecione uma profissão'; erros = true; }
+        if (!/^\(\d{2}\)\s9\d{4}-\d{4}$/.test(whatsapp)) { document.getElementById('errorWhatsapp').textContent = 'Formato inválido'; erros = true; }
+        if (!cidade) { document.getElementById('errorCidade').textContent = 'Preencha a cidade'; erros = true; }
+        if (!experiencia || experiencia < 0) { document.getElementById('errorExperiencia').textContent = 'Valor inválido'; erros = true; }
+        if (!valor || valor < 0) { document.getElementById('errorValor').textContent = 'Valor inválido'; erros = true; }
+        if (!fotoSelecionada) { document.getElementById('errorFoto').textContent = 'Selecione uma foto'; erros = true; }
+
+        if (!erros) {
+            const newProf = {
+                id: Math.max(...profissionais.map(p => p.id), 0) + 1,
+                nome, category: profissao, desc: 'Profissional qualificado',
+                whatsapp, cidade, foto: fotoSelecionada,
+                exp: experiencia, valor, premium: false, verificado: false, avaliacoes: []
+            };
+            profissionais.push(newProf);
+            alert('✅ Cadastro realizado com sucesso!');
+            document.getElementById('formCadastro').reset();
+            fotoSelecionada = null;
+            document.getElementById('previewFoto').style.display = 'none';
+            navigateTo('home');
+        }
+    });
+
+    // Busca
+    document.getElementById('searchProfissional')?.addEventListener('input', carregarProfissionais);
+
+    // Modal
+    document.querySelector('.modal-close')?.addEventListener('click', () => {
+        document.getElementById('modalReview').classList.remove('active');
+    });
+}
+
+// AVALIAÇÃO
+function abrirAvaliar(id, nome) {
+    profissionalAtual = id;
+    ratingAtual = 0;
+    document.getElementById('modalReviewProfissional').textContent = nome;
+    document.getElementById('modalReview').classList.add('active');
+    document.querySelectorAll('.rating-stars i').forEach(i => i.classList.remove('active'));
+}
+
+function setRating(nota) {
+    ratingAtual = nota;
+    document.querySelectorAll('.rating-stars i').forEach((i, idx) => {
+        idx < nota ? i.classList.add('active') : i.classList.remove('active');
+    });
+}
+
+function submitReview() {
+    const nome = document.getElementById('reviewName').value;
+    const texto = document.getElementById('reviewComment').value;
+
+    if (!nome || !texto || ratingAtual === 0) {
+        alert('Preencha todos os campos');
+        return;
+    }
+
+    const prof = profissionais.find(p => p.id === profissionalAtual);
+    prof.avaliacoes.push({ autor: nome, nota: ratingAtual, texto });
+
+    alert('✅ Avaliação enviada!');
+    document.getElementById('modalReview').classList.remove('active');
+    document.getElementById('reviewName').value = '';
+    document.getElementById('reviewComment').value = '';
+    carregarProfissionais();
+}
+
+// WHATSAPP
+function abrirWhatsApp(numero) {
+    window.open(`https://wa.me/${numero}?text=Olá, gostaria de conhecer seus serviços!`);
+// BOTÃO CTA CADASTRO
+document.addEventListener('DOMContentLoaded', () => {
+    const ctaBotao = document.createElement('button');
+    ctaBotao.className = 'cta-cadastro';
+    ctaBotao.innerHTML = '<i class="fas fa-plus-circle"></i> Comece Agora';
+    ctaBotao.onclick = () => navigateTo('cadastro');
+    document.body.appendChild(ctaBotao);
+});
+}

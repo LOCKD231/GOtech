@@ -1,0 +1,223 @@
+BairroLink<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BairroLink - Profissionais Locais</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-rocket"></i>
+                <span>BairroLink</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-item" data-page="servicos">
+                    <i class="fas fa-tools"></i> Serviços
+                </a>
+                <a href="#" class="nav-item" data-page="profissionais">
+                    <i class="fas fa-users"></i> Profissionais
+                </a>
+                <a href="#" class="nav-item" data-page="avaliacoes">
+                    <i class="fas fa-star"></i> Avaliações
+                </a>
+                <a href="#" class="nav-item" data-page="planos">
+                    <i class="fas fa-crown"></i> Planos
+                </a>
+                <a href="#" class="nav-item" data-page="cadastro">
+                    <i class="fas fa-user-plus"></i> Cadastro
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="container-main">
+        
+        <!-- HOME PAGE -->
+        <section class="page" id="home" data-page="home">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1 class="hero-title">Encontre Profissionais Incríveis</h1>
+                    <p class="hero-subtitle">Conecte-se com os melhores serviços da sua região</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('servicos')">
+                            <i class="fas fa-search"></i> Explorar Serviços
+                        </button>
+                        <button class="btn btn-outline" onclick="navigateTo('profissionais')">
+                            <i class="fas fa-users"></i> Ver Profissionais
+                        </button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=400&fit=crop" alt="Profissionais" class="hero-image">
+            </div>
+        </section>
+
+        <!-- SERVIÇOS PAGE -->
+        <section class="page" id="servicos" data-page="servicos" style="display: none;">
+            <div class="page-header">
+                <h2>Escolha um Serviço</h2>
+                <p>Encontre profissionais especializados em sua área</p>
+            </div>
+            <div class="grid-services" id="gridServices"></div>
+        </section>
+
+        <!-- PROFISSIONAIS PAGE -->
+        <section class="page" id="profissionais" data-page="profissionais" style="display: none;">
+            <div class="page-header">
+                <h2>Profissionais Disponíveis</h2>
+                <p>Veja todos os profissionais cadastrados</p>
+            </div>
+            
+            <div class="search-section">
+                <input type="text" id="searchProfissional" class="search-input" placeholder="Buscar por nome, serviço ou cidade...">
+                <div class="filter-tags">
+                    <span class="filter-tag active" onclick="filterProfissionais('todos')">Todos</span>
+                    <span class="filter-tag" onclick="filterProfissionais('premium')">💎 Premium</span>
+                    <span class="filter-tag" onclick="filterProfissionais('verificado')">✅ Verificado</span>
+                </div>
+            </div>
+
+            <div class="grid-professionals" id="gridProfissionais"></div>
+        </section>
+
+        <!-- AVALIAÇÕES PAGE -->
+        <section class="page" id="avaliacoes" data-page="avaliacoes" style="display: none;">
+            <div class="page-header">
+                <h2>Avaliações dos Profissionais</h2>
+                <p>Veja o que os clientes acham</p>
+            </div>
+            <div class="grid-reviews" id="gridReviews"></div>
+        </section>
+
+        <!-- PLANOS PAGE -->
+        <section class="page" id="planos" data-page="planos" style="display: none;">
+            <div class="page-header">
+                <h2>Planos Premium</h2>
+                <p>Escolha o melhor plano para seu negócio</p>
+            </div>
+            <div class="grid-planos" id="gridPlanos"></div>
+        </section>
+
+        <!-- CADASTRO PAGE -->
+        <section class="page" id="cadastro" data-page="cadastro" style="display: none;">
+            <div class="page-header">
+                <h2>Cadastre-se como Profissional</h2>
+                <p>Comece a ganhar com seus serviços</p>
+            </div>
+            <form class="form-cadastro" id="formCadastro">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome Completo *</label>
+                        <input type="text" id="inputNome" placeholder="Seu nome" required>
+                        <span class="error" id="errorNome"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Profissão *</label>
+                        <select id="inputProfissao" required>
+                            <option value="">Selecione</option>
+                            <option value="encanador">Encanador</option>
+                            <option value="eletricista">Eletricista</option>
+                            <option value="pintor">Pintor</option>
+                            <option value="confeiteiro">Confeiteiro</option>
+                            <option value="fotografo">Fotógrafo</option>
+                            <option value="designer">Designer</option>
+                            <option value="mecanico">Mecânico</option>
+                        </select>
+                        <span class="error" id="errorProfissao"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>WhatsApp *</label>
+                        <input type="tel" id="inputWhatsapp" placeholder="(11) 99999-9999" required>
+                        <span class="error" id="errorWhatsapp"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Cidade *</label>
+                        <input type="text" id="inputCidade" placeholder="Sua cidade" required>
+                        <span class="error" id="errorCidade"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Experiência (anos) *</label>
+                        <input type="number" id="inputExperiencia" placeholder="Ex: 5" min="0" max="70" required>
+                        <span class="error" id="errorExperiencia"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor/Hora (R$) *</label>
+                        <input type="number" id="inputValor" placeholder="Ex: 50.00" min="0" step="0.01" required>
+                        <span class="error" id="errorValor"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição de Serviços</label>
+                    <textarea id="inputDescricao" placeholder="Descreva seus serviços..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Foto do Perfil *</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Clique ou arraste uma foto</p>
+                    </div>
+                    <input type="file" id="inputFoto" accept="image/*" style="display: none;">
+                    <div class="preview-foto" id="previewFoto" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                    </div>
+                    <span class="error" id="errorFoto"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-check"></i> Cadastrar Agora
+                </button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- MODAIS -->
+    <div class="modal" id="modalReview">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3>Avaliar Profissional</h3>
+            <p id="modalReviewProfissional"></p>
+            
+            <div class="rating-stars">
+                <i class="fas fa-star" onclick="setRating(1)"></i>
+                <i class="fas fa-star" onclick="setRating(2)"></i>
+                <i class="fas fa-star" onclick="setRating(3)"></i>
+                <i class="fas fa-star" onclick="setRating(4)"></i>
+                <i class="fas fa-star" onclick="setRating(5)"></i>
+            </div>
+
+            <input type="text" id="reviewName" class="input-modal" placeholder="Seu nome">
+            <textarea id="reviewComment" class="input-modal" placeholder="Seu comentário" rows="3"></textarea>
+            
+            <button class="btn btn-primary" onclick="submitReview()">Enviar Avaliação</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 GoTech. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+<!-- BOTÃO CTA DESTAQUE -->
+<button class="cta-cadastro" onclick="navigateTo('cadastro')">
+    <i class="fas fa-plus-circle"></i> Comece Agora
+</button>
+  </body>
+</html>
